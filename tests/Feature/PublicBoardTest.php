@@ -44,6 +44,18 @@ class PublicBoardTest extends TestCase
         $response->assertSee('dipinjam');
     }
 
+    /** Saringan lantai hanya menampilkan ruang pada lantai itu. */
+    public function test_saringan_lantai_menyaring_ruang(): void
+    {
+        Room::create(['code' => 'RK1.1', 'name' => 'Ruang 1.1', 'capacity' => 40, 'floor' => 1]);
+        Room::create(['code' => 'RK2.4', 'name' => 'Ruang 2.4', 'capacity' => 45, 'floor' => 2]);
+
+        $this->get('/?lantai=2')
+            ->assertOk()
+            ->assertSee('RK2.4')
+            ->assertDontSee('RK1.1');
+    }
+
     /** Keadaan kosong: belum ada ruang sama sekali, papan menjelaskan langkah berikutnya. */
     public function test_papan_memberi_keadaan_kosong_yang_jelas(): void
     {

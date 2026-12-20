@@ -17,11 +17,11 @@
             --accent-soft: #e8f5ef;
             --danger: #a3262c;
 
-            --s-kosong-bg: #e8f5ef;   --s-kosong-ink: #0b6b5b;
-            --s-kuliah-bg: #eef1f6;   --s-kuliah-ink: #3a4657;
-            --s-dipinjam-bg: #fff1e0; --s-dipinjam-ink: #8a4b08;
-            --s-menunggu-bg: #fef7dc; --s-menunggu-ink: #6b5300;
-            --s-tutup-bg: #fde8e8;    --s-tutup-ink: #8f1f1f;
+            --s-kosong-bg: #dff0e7;   --s-kosong-ink: #0b6b5b;
+            --s-kuliah-bg: #e2e7ef;   --s-kuliah-ink: #33404f;
+            --s-dipinjam-bg: #fbe2c6; --s-dipinjam-ink: #7d4206;
+            --s-menunggu-bg: #fcefc0; --s-menunggu-ink: #5f4900;
+            --s-tutup-bg: #fadada;    --s-tutup-ink: #861c1c;
 
             --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
             --r-card: 10px;
@@ -91,6 +91,9 @@
         .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
         .card.pad { padding: 18px; }
 
+        .ringkas { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; padding: 10px 12px;
+                   background: #f7f9fb; border: 1px dashed var(--line-strong); border-radius: var(--r-ctl); }
+        .ringkas b { color: var(--ink); font-weight: 600; }
         .btn {
             font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
             background: var(--accent); color: #fff; border: 1px solid var(--accent);
@@ -154,6 +157,9 @@
         .date-jump { display: flex; gap: 6px; align-items: center; }
         .date-jump input { width: auto; min-height: 44px; }
 
+        .filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .filters .metrics { margin: 0; }
+        .seg a.now { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
         .metrics { display: flex; flex-wrap: wrap; gap: 30px; margin: 0 0 16px; padding: 0; list-style: none; }
         .metrics li { font-size: 13px; color: var(--muted); min-width: 74px; }
         .metrics b { display: block; font-size: 20px; color: var(--ink); font-weight: 600; letter-spacing: -0.015em; }
@@ -162,9 +168,11 @@
         .board-scroll { overflow-x: auto; }
         table.matrix { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 980px; font-size: 12.5px; }
         table.matrix th, table.matrix td { padding: 0; text-align: center; }
+        /* Kepala tabel sengaja TIDAK lengket: 15 ruang tidak butuh, dan posisi sticky
+           di bawah header aplikasi membuat baris pertama tampak tertutup saat digulir. */
         table.matrix thead th {
-            position: sticky; top: 58px; z-index: 4; background: #fbfcfd; color: var(--muted);
-            font-size: 12px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--line);
+            background: #fbfcfd; color: var(--muted);
+            font-size: 12px; font-weight: 600; padding: 10px 0; border-bottom: 1px solid var(--line-strong);
         }
         table.matrix thead th.room-col {
             text-align: left; padding-left: 14px; min-width: 172px; left: 0; z-index: 5;
@@ -180,7 +188,8 @@
         table.matrix tbody th .code { font-weight: 600; font-size: 13.5px; display: block; }
         table.matrix tbody th .meta { font-size: 12px; color: var(--muted); display: block; }
         table.matrix tbody td { border-bottom: 1px solid var(--line); height: 36px; }
-        table.matrix tbody td.hour-start { border-left: 1px solid var(--line); }
+        table.matrix tbody td.hour-start { border-left: 1px solid var(--line-strong); }
+        table.matrix tbody td:last-child { padding-right: 4px !important; }
         td.run { padding: 0; height: 36px; font-weight: 600; font-size: 11.5px; }
         .run-link {
             display: flex; align-items: center; justify-content: center;

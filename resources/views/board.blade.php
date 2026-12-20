@@ -45,17 +45,30 @@
         </div>
     </div>
 
-    <ul class="metrics">
-        <li><b>{{ $totalRuang }}</b> ruang</li>
-        <li><b>{{ round($totalSlotKosong * 0.5, 1) }}</b> jam tersedia</li>
-    </ul>
+    <div class="filters">
+        <ul class="metrics">
+            <li><b>{{ $totalRuang }}</b> ruang</li>
+            <li><b>{{ round($totalSlotKosong * 0.5, 1) }}</b> jam tersedia</li>
+        </ul>
+
+        @if(count($lantaiTersedia) > 1)
+            <div class="seg" role="group" aria-label="Saring lantai">
+                <a href="{{ route('board', array_filter(['tanggal' => $tanggal->toDateString()])) }}"
+                   class="{{ $lantai === null ? 'now' : '' }}">Semua</a>
+                @foreach($lantaiTersedia as $l)
+                    <a href="{{ route('board', ['tanggal' => $tanggal->toDateString(), 'lantai' => $l]) }}"
+                       class="{{ $lantai === (int) $l ? 'now' : '' }}">Lantai {{ $l }}</a>
+                @endforeach
+            </div>
+        @endif
+    </div>
 
     <ul class="legend">
-        <li><span class="key c-kosong" aria-hidden="true"></span> kosong</li>
+        <li><span class="key c-kosong" aria-hidden="true"></span> kosong, bisa diajukan</li>
         <li><span class="key c-kuliah" aria-hidden="true">K</span> kuliah</li>
         <li><span class="key c-dipinjam" aria-hidden="true">P</span> dipinjam</li>
         <li><span class="key c-menunggu" aria-hidden="true">M</span> menunggu</li>
-        <li><span class="key c-tutup" aria-hidden="true">T</span> tutup ruang</li>
+        <li><span class="key c-tutup" aria-hidden="true">T</span> tutup</li>
     </ul>
 
     @if($board->isEmpty())
@@ -77,6 +90,7 @@
                             @endif
                         @endforeach
                         <th scope="col">Jam kosong</th>
+                        <th scope="col">Aksi</th>
                     </tr>
                     </thead>
                     <tbody>
@@ -102,7 +116,10 @@
                                                 <span class="run-tip">{{ str_replace(':', '.', $run['label']) }}</span>
                                             </a>
                                         @else
-                                            <span class="run-tip" style="opacity:1">{{ str_replace(':', '.', $run['label']) }}</span>
+                                            <a class="run-link" href="{{ route('login') }}"
+                                               title="Masuk untuk mengajukan {{ $row['room']->code }} {{ str_replace(':', '.', $run['label']) }}">
+                                                <span class="run-tip">{{ str_replace(':', '.', $run['label']) }}</span>
+                                            </a>
                                         @endauth
                                     </td>
                                 @else
@@ -117,8 +134,21 @@
                                 @endif
                             @endforeach
 
-                            <td class="mono-num" style="padding:0 12px;font-size:13px">
+                            <td class="mono-num" style="padding:0 12px;font-size:13px;white-space:nowrap">
                                 {{ $row['free_hours'] }} jam
+                            </td>
+                            <td style="padding:0 10px 0 0;white-space:nowrap">
+                                @if(empty($row['free_ranges']))
+                                    <span class="small muted">penuh</span>
+                                @else
+                                    <a class="btn sm"
+                                       href="{{ auth()->check()
+                                            ? route('peminjaman.index', ['ruang' => $row['room']->id, 'tanggal' => $tanggal->toDateString(), 'mulai' => $row['free_ranges'][0]['start']])
+                                            : route('login') }}"
+                                       title="Ajukan {{ $row['room']->code }} mulai {{ str_replace(':', '.', $row['free_ranges'][0]['start']) }}">
+                                        Ajukan
+                                    </a>
+                                @endif
                             </td>
                         </tr>
                     @endforeach

@@ -142,6 +142,8 @@
                 @error('purpose') <div class="err-msg">{{ $message }}</div> @enderror
             </div>
 
+            <div class="ringkas" id="ringkasan" aria-live="polite"></div>
+
             <button class="btn" type="submit" id="tombol-kirim">Kirim pengajuan</button>
         </form>
 
@@ -224,10 +226,21 @@
                 });
             }
 
+            function tulisRingkasan() {
+                const el = document.getElementById('ringkasan');
+                if (!el) { return; }
+                const ruangTeks = ruang.options[ruang.selectedIndex]?.text.split('·')[0].trim() || '-';
+                const tanggalTeks = tanggal.options[tanggal.selectedIndex]?.text.trim() || '-';
+                el.innerHTML = 'Akan diajukan: <b>' + ruangTeks + '</b> · ' + tanggalTeks +
+                    ' · <b>' + titik(mulai.value) + '-' + titik(selesai.value) + '</b>';
+            }
+
             function cekPilihan() {
                 const m1 = menit(mulai.value);
                 const m2 = menit(selesai.value);
                 const durasi = (m2 - m1) / 60;
+
+                tulisRingkasan();
 
                 catatan.textContent = '';
                 catatan.className = '';
@@ -293,8 +306,8 @@
                 }
             }
 
-            ruang.addEventListener('change', muat);
-            tanggal.addEventListener('change', muat);
+            ruang.addEventListener('change', function () { muat(); });
+            tanggal.addEventListener('change', function () { muat(); });
             mulai.addEventListener('change', function () { gambarBar(); cekPilihan(); });
             selesai.addEventListener('change', function () { gambarBar(); cekPilihan(); });
             muat();

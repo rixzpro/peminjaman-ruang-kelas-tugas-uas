@@ -19,7 +19,13 @@ class BoardController extends Controller
     public function index(Request $request)
     {
         $tanggal = $this->parseDate($request->query('tanggal'));
+        $lantai = $request->query('lantai');
+        $lantai = in_array((string) $lantai, ['1', '2', '3'], true) ? (int) $lantai : null;
+
         $board = $this->availability->board($tanggal);
+        if ($lantai !== null) {
+            $board = $board->filter(fn ($row) => (int) $row['room']->floor === $lantai)->values();
+        }
 
         return view('board', [
             'tanggal' => $tanggal,
@@ -31,6 +37,9 @@ class BoardController extends Controller
                 fn ($m) => AvailabilityService::minutesToLabel($m),
                 range(AvailabilityService::OPEN_MINUTES, AvailabilityService::CLOSE_MINUTES - AvailabilityService::SLOT_MINUTES, AvailabilityService::SLOT_MINUTES)
             ),
+            'lantai' => $lantai,
+            'lantaiTersedia' => \App\Models\Room::query()->where('is_active', true)
+                ->distinct()->orderBy('floor')->pluck('floor')->all(),
             'totalRuang' => $board->count(),
             'totalSlotKosong' => $board->sum('free_slots'),
         ]);
