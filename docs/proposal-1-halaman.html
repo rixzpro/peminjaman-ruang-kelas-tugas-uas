@@ -28,11 +28,11 @@ code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f4f6f8; 
 <p>Untuk mengetahui ruang kelas yang kosong, orang bertanya ke bagian akademik, ke petugas gedung, atau menebak dari jadwal yang tertempel di pintu. Jawaban datang lambat dan sering salah karena jadwal kuliah berubah dan peminjaman lain tidak tercatat di tempat yang sama. Akibatnya ruang kosong tidak terpakai sementara orang lain mencari tempat, peminjaman ganda terjadi, dan tidak ada catatan siapa menyetujui apa.</p>
 
 <h2>Yang dibangun</h2>
-<p>Satu aplikasi web dengan tiga peran (mahasiswa, pengelola, admin) dan satu halaman publik tanpa akun. Papan ketersediaan menampilkan matriks 15 ruang kali 32 slot 30 menit untuk satu tanggal. Peminjaman diajukan dari slot yang kosong, lalu diputuskan pengelola dengan catatan siapa dan kapan.</p>
+<p>Satu aplikasi web dengan tiga peran (mahasiswa, pengelola, admin) dan satu halaman publik tanpa akun. Papan ketersediaan menampilkan matriks 15 ruang kali 20 slot 30 menit untuk satu tanggal. Peminjaman diajukan dari slot yang kosong, lalu diputuskan pengelola dengan catatan siapa dan kapan.</p>
 
 <h2>Tiga hal yang membuatnya bukan CRUD</h2>
 <ol>
-  <li><b>Ketersediaan tidak disimpan, tetapi dihitung.</b> Jam operasional 06.00-22.00 dikurangi jadwal kuliah, peminjaman disetujui, dan penutupan ruang. Tidak ada kolom status yang bisa basi.</li>
+  <li><b>Ketersediaan tidak disimpan, tetapi dihitung.</b> Jam operasional 08.00-18.00 dikurangi jadwal kuliah, peminjaman disetujui, dan penutupan ruang. Tidak ada kolom status yang bisa basi.</li>
   <li><b>Bentrok dicegah di basis data, bukan di controller.</b> <code>EXCLUDE USING gist (room_id WITH =, tsrange(date + start_time, date + end_time) WITH &amp;&amp;) WHERE status = 'disetujui'</code>. Dua pengajuan bersamaan tidak bisa dua-duanya tersimpan.</li>
   <li><b>Papan publik tanpa akun dan tanpa nama peminjam.</b> Hanya status dan jenis kegiatan yang tampil, sehingga orang bisa memeriksa tanpa login namun privasi pemohon terjaga.</li>
 </ol>

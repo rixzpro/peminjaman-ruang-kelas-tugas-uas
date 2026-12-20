@@ -25,7 +25,7 @@ dengan pencatat galat konsol, klik setiap kontrol, dan ukur tata letak di empat 
 | 2 | Tinggi | Pesan galat campur bahasa: "The purpose field is required." | Berkas terjemahan tidak ada, `APP_LOCALE=en` | `lang/id/validation.php` + locale `id`, termasuk nama kolom Indonesia |
 | 3 | Sedang | Baris RK1.1 tampak tertutup kepala tabel saat digulir | Kepala tabel sticky di bawah header aplikasi, tinggi tidak cocok | Kepala tabel tidak lagi sticky; 15 ruang tidak membutuhkannya |
 | 4 | Sedang | Tidak ada aksi yang terlihat per ruang; pengguna harus menebak bahwa kotak hijau bisa diklik | Aksi hanya ada di dalam sel | Kolom **Aksi** dengan tombol **Ajukan** per baris, terhubung ke slot kosong pertama |
-| 5 | Sedang | Tidak ada ringkasan sebelum mengirim pengajuan | Tidak ada | Baris "Akan diajukan: RK1.2 · Kam, 24 Des 2026 · 06.00-08.00" yang ikut berubah saat pilihan diubah |
+| 5 | Sedang | Tidak ada ringkasan sebelum mengirim pengajuan | Tidak ada | Baris "Akan diajukan: RK1.2 · Kam, 24 Des 2026 · 08.00-10.00" yang ikut berubah saat pilihan diubah |
 | 6 | Sedang | 15 ruang memaksa menggulir jauh; tidak bisa menyaring | Fitur belum ada | Saringan **Semua / Lantai 1 / 2 / 3**, dengan uji otomatis |
 | 7 | Rendah | Legenda memakai huruf K/P/M/T sementara blok memakai kata penuh | Tidak konsisten | Legenda dan blok memakai istilah yang sama |
 | 8 | Rendah | Warna status terlalu pucat di layar redup | Palet awal terlalu terang | Isi status diperkuat: kuliah 8,51:1, dipinjam 6,33:1, menunggu 7,48:1, tutup 7,33:1, kosong 5,43:1 |

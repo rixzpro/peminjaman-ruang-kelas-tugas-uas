@@ -15,13 +15,13 @@ terjadi, dan tidak ada catatan siapa menyetujui apa.
 ## Yang dibangun
 
 Satu aplikasi web dengan tiga peran (mahasiswa, pengelola, admin) dan satu halaman publik
-tanpa akun. Papan ketersediaan menampilkan matriks 15 ruang kali 32 slot 30 menit untuk satu
+tanpa akun. Papan ketersediaan menampilkan matriks 15 ruang kali 20 slot 30 menit untuk satu
 tanggal. Peminjaman diajukan dari slot yang kosong, lalu diputuskan pengelola dengan catatan
 siapa dan kapan.
 
 ## Tiga hal yang membuatnya bukan CRUD
 
-1. **Ketersediaan tidak disimpan, tetapi dihitung.** Jam operasional 06.00-22.00 dikurangi
+1. **Ketersediaan tidak disimpan, tetapi dihitung.** Jam operasional 08.00-18.00 dikurangi
    jadwal kuliah, peminjaman disetujui, dan penutupan ruang. Tidak ada kolom status yang
    bisa basi.
 2. **Bentrok dicegah di basis data**, bukan di controller:

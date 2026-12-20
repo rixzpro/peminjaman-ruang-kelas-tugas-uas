@@ -5,10 +5,10 @@
 @php
     $slotMulai = [];
     $slotSelesai = [];
-    for ($jam = 6 * 60; $jam < 22 * 60; $jam += 30) {
+    for ($jam = 8 * 60; $jam < 18 * 60; $jam += 30) {
         $slotMulai[] = sprintf('%02d:%02d', intdiv($jam, 60), $jam % 60);
     }
-    for ($jam = 6 * 60 + 30; $jam <= 22 * 60; $jam += 30) {
+    for ($jam = 8 * 60 + 30; $jam <= 18 * 60; $jam += 30) {
         $slotSelesai[] = sprintf('%02d:%02d', intdiv($jam, 60), $jam % 60);
     }
 
@@ -16,11 +16,11 @@
     $tanggalTerpilih = old('date', request('tanggal', $defaultDate));
     $mulaiTerpilih = substr((string) old('start_time', request('mulai', '08:00')), 0, 5);
 
-    // Jam selesai bawaan = mulai + 2 jam, dibatasi 22.00. Tanpa ini, mengeklik
+    // Jam selesai bawaan = mulai + 2 jam, dibatasi 18.00. Tanpa ini, mengeklik
     // slot 16.00 dari papan akan menghasilkan selesai 10.00 dan langsung ditolak.
     $selesaiBawaan = (function (string $mulai) {
         [$h, $m] = array_map('intval', explode(':', $mulai));
-        $akhir = min($h * 60 + $m + 120, 22 * 60);
+        $akhir = min($h * 60 + $m + 120, 18 * 60);
 
         return sprintf('%02d:%02d', intdiv($akhir, 60), $akhir % 60);
     })($mulaiTerpilih);
@@ -41,7 +41,7 @@
     <div class="page-head">
         <div>
             <h1>Peminjaman saya</h1>
-            <p class="sub">Paling cepat besok, maksimal 4 jam per pengajuan.</p>
+            <p class="sub">Paling cepat besok, antara 08.00 dan 18.00, maksimal 4 jam per pengajuan.</p>
         </div>
     </div>
 
@@ -125,7 +125,7 @@
 
                     <div class="bar" id="bar" aria-hidden="true"></div>
                     <div class="bar-axis" aria-hidden="true">
-                        <span>06</span><span>10</span><span>14</span><span>18</span><span>22</span>
+                        <span>08</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span>
                     </div>
 
                     <div class="preview-foot">

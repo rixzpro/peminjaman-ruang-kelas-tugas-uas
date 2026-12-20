@@ -12,7 +12,7 @@ class BlackoutSeeder extends Seeder
     {
         $penutupan = [
             ['RK2.3', '13:00', '16:00', 'pemeliharaan'],
-            ['RK1.4', '06:00', '08:00', 'pembersihan'],
+            ['RK1.4', '08:00', '09:00', 'pembersihan'],
         ];
 
         foreach ($penutupan as [$kode, $mulai, $selesai, $alasan]) {

@@ -3,7 +3,7 @@
 Project Akhir, Pemrograman Berbasis Kerangka Kerja. Laravel 13 + PostgreSQL 18.
 
 Inti sistem: **ketersediaan ruang bukan kolom yang disimpan, tapi hasil hitung**.
-Jam operasional 06.00-22.00 (32 slot 30 menit) dikurangi jadwal kuliah, peminjaman
+Jam operasional 08.00-18.00 (20 slot 30 menit) dikurangi jadwal kuliah, peminjaman
 yang disetujui, dan penutupan ruang. Papan bisa dibuka siapa pun tanpa akun, dan
 bentrok dicegah di level basis data lewat constraint rentang waktu PostgreSQL,
 bukan hanya pemeriksaan di controller.
@@ -45,7 +45,7 @@ dan 2 penutupan ruang (pemeliharaan dan pembersihan).
 
 1. Durasi maksimal 4 jam per pengajuan.
 2. Paling lambat diajukan satu hari sebelum pemakaian.
-3. Hanya di dalam jam operasional 06.00-22.00, tanpa melewati tengah malam.
+3. Hanya di dalam jam operasional 08.00-18.00, tanpa melewati tengah malam.
 4. Waktu harus kelipatan 30 menit.
 5. Slot tidak boleh menabrak jadwal kuliah, peminjaman disetujui, atau penutupan ruang.
 6. Dua peminjaman disetujui untuk slot yang sama ditolak **constraint basis data**
@@ -87,7 +87,7 @@ Arah visual ada di `DESIGN.md` (kertas, huruf berkait untuk judul, hijau papan t
 sebagai satu-satunya aksen). Tiga hal yang menentukan bentuknya:
 
 - Papan berubah bentuk, bukan mengecil: matriks slot di layar lebar, daftar rentang
-  jam kosong di ponsel ("06.00-08.00, 10.00-22.00").
+  jam kosong di ponsel ("08.00-10.00, 13.00-18.00").
 - Status terisi membawa huruf (K kuliah, P dipinjam, M menunggu, T tutup), jadi tidak
   bergantung pada warna saja.
 - Formulir pengajuan menampilkan ketersediaan ruang yang sedang dipilih lewat

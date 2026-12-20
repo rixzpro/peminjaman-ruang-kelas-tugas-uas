@@ -6,7 +6,7 @@ mengerjakan, dan bukti yang bisa diperiksa.
 | Tanggal | Kegiatan | Pelaksana | Bukti |
 |---|---|---|---|
 | 15 Des 2026 | Memilih tema peminjaman ruang kelas, menimbang lima alternatif (kolom status tersimpan, Google Form, kalender bersama, cek bentrok di controller, kerangka kerja lain) | Seluruh anggota | `docs/rancangan` dan proposal 4 halaman |
-| 15 Des 2026 | Menetapkan lingkup: satu gedung, 15 ruang, slot 30 menit, jam 06.00-22.00, tiga peran | Seluruh anggota | Proposal bagian lingkup |
+| 15 Des 2026 | Menetapkan lingkup: satu gedung, 15 ruang, slot 30 menit, jam 08.00-18.00, tiga peran | Seluruh anggota | Proposal bagian lingkup |
 | 16 Des 2026 | Menyusun enam entitas dan hubungannya, menuliskan delapan skenario uji | Seluruh anggota | ERD awal, daftar T1-T8 |
 | 16 Des 2026 | Menetapkan keputusan teknis: ketersediaan dihitung, bukan disimpan; bentrok dijaga constraint PostgreSQL | Seluruh anggota | Proposal bagian keputusan |
 | 20 Des 2026 | Memasang lingkungan: PHP 8.5, Composer 2.9, PostgreSQL 18, ekstensi pdo_pgsql dan btree_gist | Aulia | `php -v`, `psql --version`, `\dx` |

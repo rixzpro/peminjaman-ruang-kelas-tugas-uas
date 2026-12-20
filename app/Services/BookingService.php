@@ -202,7 +202,7 @@ class BookingService
         }
 
         if ($startMin < AvailabilityService::OPEN_MINUTES || $endMin > AvailabilityService::CLOSE_MINUTES) {
-            $errors['start_time'] = 'Peminjaman hanya di dalam jam operasional 06.00-22.00.';
+            $errors['start_time'] = 'Peminjaman hanya di dalam jam operasional 08.00-18.00.';
         }
 
         if ($startMin % AvailabilityService::SLOT_MINUTES !== 0 || $endMin % AvailabilityService::SLOT_MINUTES !== 0) {

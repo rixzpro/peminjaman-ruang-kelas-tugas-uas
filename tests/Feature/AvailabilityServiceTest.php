@@ -26,22 +26,22 @@ class AvailabilityServiceTest extends TestCase
         $service = app(AvailabilityService::class);
 
         $slots = [
-            $this->slot('kosong', 360),   // 06.00
-            $this->slot('kosong', 390),   // 06.30
-            $this->slot('kuliah', 420),   // 07.00
-            $this->slot('kosong', 450),   // 07.30
             $this->slot('kosong', 480),   // 08.00
             $this->slot('kosong', 510),   // 08.30
+            $this->slot('kuliah', 540),   // 09.00
+            $this->slot('kosong', 570),   // 09.30
+            $this->slot('kosong', 600),   // 10.00
+            $this->slot('kosong', 630),   // 10.30
         ];
 
         $ranges = $service->freeRanges($slots);
 
         $this->assertCount(2, $ranges);
-        $this->assertSame('06:00', $ranges[0]['start']);
-        $this->assertSame('07:00', $ranges[0]['end']);
-        $this->assertSame('07:30', $ranges[1]['start']);
-        $this->assertSame('09:00', $ranges[1]['end']);
-        $this->assertSame('06:00-07:00', $ranges[0]['label']);
+        $this->assertSame('08:00', $ranges[0]['start']);
+        $this->assertSame('09:00', $ranges[0]['end']);
+        $this->assertSame('09:30', $ranges[1]['start']);
+        $this->assertSame('11:00', $ranges[1]['end']);
+        $this->assertSame('08:00-09:00', $ranges[0]['label']);
     }
 
     public function test_ruang_kosong_sepanjang_hari_dan_ruang_penuh_dihitung_benar(): void
@@ -53,12 +53,12 @@ class AvailabilityServiceTest extends TestCase
         $kosong = $service->freeRanges($service->slots($room, $tanggal));
 
         $this->assertCount(1, $kosong);
-        $this->assertSame('06:00', $kosong[0]['start']);
-        $this->assertSame('22:00', $kosong[0]['end']);
+        $this->assertSame('08:00', $kosong[0]['start']);
+        $this->assertSame('18:00', $kosong[0]['end']);
 
         $this->assertSame([], $service->freeRanges([
-            $this->slot('tutup', 360),
-            $this->slot('kuliah', 390),
+            $this->slot('tutup', 480),
+            $this->slot('kuliah', 510),
         ]));
     }
 }

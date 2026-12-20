@@ -48,12 +48,12 @@ pre { font-family: Consolas, monospace; font-size: 8.4pt; background: #f4f6f8; b
   <li>Ketika terjadi bentrok, tidak ada bukti siapa yang menyetujui lebih dulu, sehingga penyelesaiannya bergantung pada siapa yang datang lebih awal.</li>
   <li>Pengelola menjawab pertanyaan yang sama berulang kali, padahal jawabannya bisa dihitung dari data yang sudah ada.</li>
 </ul>
-<p>Batasan yang kami ambil: satu gedung, 15 ruang, jam operasional 06.00-22.00, satu institusi. Masalah yang diselesaikan adalah ketidakpastian ketersediaan dan pencatatan keputusan, bukan pembayaran sewa atau optimasi jadwal.</p>
+<p>Batasan yang kami ambil: satu gedung, 15 ruang, jam operasional 08.00-18.00, satu institusi. Masalah yang diselesaikan adalah ketidakpastian ketersediaan dan pencatatan keputusan, bukan pembayaran sewa atau optimasi jadwal.</p>
 
 <h2><span class="no">02</span>Asumsi</h2>
 <table>
   <tr><th style="width:36%">Asumsi</th><th>Konsekuensi bila keliru</th></tr>
-  <tr><td class="p">Slot waktu 30 menit, hari 06.00-22.00 (32 slot)</td><td>Kegiatan di luar jam operasional ditolak. Bila kampus butuh 24 jam, konstanta di <code>AvailabilityService</code> harus diubah dan skema tetap jalan.</td></tr>
+  <tr><td class="p">Slot waktu 30 menit, hari 08.00-18.00 (20 slot)</td><td>Kegiatan di luar jam operasional ditolak. Bila kampus butuh 24 jam, konstanta di <code>AvailabilityService</code> harus diubah dan skema tetap jalan.</td></tr>
   <tr><td class="p">Jadwal kuliah bersifat tetap per semester, sumbernya BAAK</td><td>Perubahan jadwal mendadak tidak otomatis masuk. Karena itu impor CSV dibuat agar data bisa diperbarui cepat, bukan lewat entri satu per satu.</td></tr>
   <tr><td class="p">Satu peminjaman maksimal 4 jam dan diajukan paling lambat H-1</td><td>Kegiatan mendadak tidak bisa diajukan lewat aplikasi dan harus lewat pengelola. Ini disengaja agar papan tidak berubah setiap menit.</td></tr>
   <tr><td class="p">Persetujuan pengelola adalah satu langkah, bukan berjenjang</td><td>Bila kampus menuntut persetujuan berlapis (misalnya kepala gedung dan akademik), alur perlu ditambah tabel keputusan.</td></tr>
@@ -120,11 +120,11 @@ EXCLUDE USING gist (
 <p>Perintah <code>php artisan test</code> pada basis data uji PostgreSQL 18.7: <span class="ok">16 tes lulus, 0 gagal, 79 asersi, 1,4 detik</span>.</p>
 <table>
   <tr><th style="width:12%">Kode</th><th>Skenario</th><th style="width:38%">Hasil terukur</th></tr>
-  <tr><td class="p">T1</td><td>Papan tanpa login</td><td>200, 15 ruang x 32 slot, nama peminjam tidak muncul di HTML</td></tr>
+  <tr><td class="p">T1</td><td>Papan tanpa login</td><td>200, 15 ruang x 20 slot, nama peminjam tidak muncul di HTML</td></tr>
   <tr><td class="p">T2</td><td>Pengajuan slot kosong</td><td>Tersimpan berstatus menunggu, log pengajuan tercatat</td></tr>
   <tr><td class="p">T3</td><td>Bentrok jadwal kuliah</td><td>Ditolak, pesan menyebut rentang yang bentrok (08:00-10:00)</td></tr>
   <tr><td class="p">T4</td><td>Dua pengajuan bersamaan</td><td>Koneksi kedua ditolak PostgreSQL, SQLSTATE 23P01, nama constraint disebut</td></tr>
-  <tr><td class="p">T5</td><td>Durasi 6 jam, lewat 22.00, H-0</td><td>Tiga kasus ditolak pada kolom yang tepat, nol baris tersimpan</td></tr>
+  <tr><td class="p">T5</td><td>Durasi 6 jam, lewat 18.00, H-0</td><td>Tiga kasus ditolak pada kolom yang tepat, nol baris tersimpan</td></tr>
   <tr><td class="p">T6</td><td>Batal milik orang lain</td><td>403, status tidak berubah</td></tr>
   <tr><td class="p">T7</td><td>Persetujuan pengelola</td><td>Status disetujui, decided_by dan decided_at terisi, papan berubah</td></tr>
   <tr><td class="p">T8</td><td>Impor 50 baris, 3 rusak</td><td>47 masuk, 3 gagal dilaporkan pada baris 8, 24, 42</td></tr>

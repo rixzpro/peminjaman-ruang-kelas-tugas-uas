@@ -12,14 +12,15 @@ use Illuminate\Support\Collection;
 /**
  * Ketersediaan ruang = hasil hitung, bukan kolom yang disimpan.
  *
- * Jam operasional 06.00-22.00 dipotong jadwal kuliah, peminjaman disetujui, dan
+ * Jam operasional 08.00-18.00 dipotong jadwal kuliah, peminjaman disetujui, dan
  * penutupan ruang. Karena tidak ada angka ketersediaan yang disimpan, papan
  * publik tidak mungkin basi.
  */
 class AvailabilityService
 {
-    public const OPEN_MINUTES = 6 * 60;      // 06:00
-    public const CLOSE_MINUTES = 22 * 60;    // 22:00
+    // Jam layanan gedung: 08.00 sampai 18.00, 20 slot 30 menit.
+    public const OPEN_MINUTES = 8 * 60;      // 08:00
+    public const CLOSE_MINUTES = 18 * 60;    // 18:00
     public const SLOT_MINUTES = 30;
     public const MAX_DURATION_MINUTES = 4 * 60;
 
@@ -90,7 +91,7 @@ class AvailabilityService
     }
 
     /**
-     * Matriks slot satu ruang: 32 slot 30 menit dengan status masing-masing.
+     * Matriks slot satu ruang: 20 slot 30 menit dengan status masing-masing.
      *
      * @return array<int, array{start:int,end:int,label:string,status:string,note:?string}>
      */

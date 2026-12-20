@@ -17,7 +17,7 @@ class AvailabilityApiTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_pengunjung_mendapat_32_slot_dan_rentang_kosong_tanpa_nama_peminjam(): void
+    public function test_pengunjung_mendapat_20_slot_dan_rentang_kosong_tanpa_nama_peminjam(): void
     {
         $room = Room::create(['code' => 'RK1.1', 'name' => 'Ruang Kuliah 1.1', 'capacity' => 40, 'floor' => 1]);
         $peminjam = User::create([
@@ -43,9 +43,9 @@ class AvailabilityApiTest extends TestCase
         $response = $this->getJson('/ketersediaan?ruang='.$room->id.'&tanggal='.$tanggal);
 
         $response->assertOk();
-        $response->assertJsonCount(32, 'slots');
+        $response->assertJsonCount(20, 'slots'); // 08.00-18.00, slot 30 menit
         $response->assertJsonPath('ruang.code', 'RK1.1');
-        $response->assertJsonPath('slots.4.status', 'dipinjam'); // 08.00-08.30
+        $response->assertJsonPath('slots.0.status', 'dipinjam'); // 08.00-08.30, jam layanan mulai 08.00
 
         $teks = $response->getContent();
         $this->assertStringNotContainsString('Nama Yang Tidak Boleh Muncul', $teks);
@@ -53,8 +53,8 @@ class AvailabilityApiTest extends TestCase
 
         $ranges = $response->json('free_ranges');
         $this->assertNotEmpty($ranges);
-        $this->assertSame('06:00', $ranges[0]['start']);
-        $this->assertSame('08:00', $ranges[0]['end']);
+        $this->assertSame('10:00', $ranges[0]['start']);
+        $this->assertSame('18:00', $ranges[0]['end']);
     }
 
     public function test_ruang_tidak_dikenal_atau_tidak_aktif_ditolak_dengan_rapi(): void

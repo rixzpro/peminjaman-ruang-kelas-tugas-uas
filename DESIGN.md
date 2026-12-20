@@ -3,7 +3,7 @@
 ## What this is
 
 Sistem kampus untuk melihat ruang kelas yang kosong dan mengajukan pemakaian.
-Gedung tiga lantai, 15 ruang, 06.00-22.00.
+Gedung tiga lantai, 15 ruang, 08.00-18.00.
 
 ## Audience
 

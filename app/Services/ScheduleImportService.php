@@ -128,7 +128,7 @@ class ScheduleImportService
         }
 
         if ($start < AvailabilityService::OPEN_MINUTES || $end > AvailabilityService::CLOSE_MINUTES) {
-            return 'jam di luar jam operasional 06.00-22.00';
+            return 'jam di luar jam operasional 08.00-18.00';
         }
 
         if (! Room::query()->where('code', $row['room_code'])->exists()) {
