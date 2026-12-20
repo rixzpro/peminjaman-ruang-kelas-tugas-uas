@@ -1,0 +1,11 @@
+course_code,course_name,lecturer,day_of_week,start_time,end_time,room_code
+IF101,Pengantar Informatika,Dr. Rina,1,08:00,10:00,A101
+IF202,Basis Data,Dr. Arie,3,08:00,10:00,A101
+IF203,Pemrograman Web,Bpk. Dedi,2,10:00,12:00,A102
+IF301,Jaringan Komputer,Ibu Sari,4,13:00,15:00,B201
+IF302,Rekayasa Perangkat Lunak,Bpk. Yusuf,5,09:00,11:00,B202
+IF210,Praktikum Basis Data,Dr. Arie,3,13:00,15:00,LAB1
+IF211,Praktikum Pemrograman Web,Bpk. Dedi,4,08:00,10:00,LAB2
+IF401,Kecerdasan Buatan,Dr. Rina,2,13:00,15:00,B201
+IF402,Sistem Terdistribusi,Bpk. Yusuf,5,13:00,15:00,A102
+IF403,Keamanan Informasi,Ibu Sari,1,10:00,12:00,LAB1

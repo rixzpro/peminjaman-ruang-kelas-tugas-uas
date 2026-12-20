@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Antarmuka dan Perbaikan Login - Peminjaman Ruang Kelas</title>
+<style>
+@page { size: A4; margin: 14mm 15mm 16mm 15mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1B1A17; background: #fff; font: 10.5pt/1.5 "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+h1, h2, h3 { font-family: "Segoe UI", Arial, sans-serif; margin: 0; letter-spacing: -0.01em; }
+a { color: #0B6B5B; text-decoration: underline; text-decoration-thickness: .6pt; }
+.kop { border-bottom: 2.5pt solid #0B6B5B; padding-bottom: 10pt; }
+.kop .label { font-size: 8pt; letter-spacing: .22em; text-transform: uppercase; color: #5A6472; margin-bottom: 6pt; }
+.kop h1 { font-size: 24pt; line-height: 1.08; }
+.kop .sub { font-size: 10.5pt; color: #3B4150; margin-top: 5pt; }
+.kop .meta { font-size: 9pt; color: #5A6472; margin-top: 4pt; }
+h2 { font-size: 12.5pt; margin: 16pt 0 2pt; padding-top: 8pt; border-top: 1pt solid #E4E8EF; }
+h2 .no { font-size: 8.5pt; color: #0B6B5B; margin-right: 7pt; letter-spacing: .08em; }
+p { margin: 6pt 0 0; }
+.lead { text-align: justify; }
+.org { margin-top: 4pt; font-size: 9.5pt; width: 100%; border-collapse: collapse; }
+.org th { text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .07em; color: #5A6472; font-weight: 600; padding: 0 8pt 4pt 0; border-bottom: .8pt solid #D5DAE3; }
+.org td { padding: 4.5pt 8pt 4.5pt 0; border-bottom: .6pt solid #EDF0F4; vertical-align: top; }
+.org td.p { font-weight: 600; }
+.org td.t { text-align: right; white-space: nowrap; }
+ul { margin: 6pt 0 0; padding-left: 14pt; }
+li { margin-bottom: 3pt; }
+figure.shot { margin: 7pt 0 0; page-break-inside: avoid; }
+figure.shot img { display: block; width: 100%; height: auto; border: .6pt solid #D5DAE3; }
+.figs { display: table; width: 100%; }
+.figs > div { display: table-cell; vertical-align: top; }
+.figs > div:first-child { padding-right: 8pt; }
+figure.shot figcaption { font-size: 8.5pt; color: #3B4150; margin-top: 4pt; }
+.note { font-size: 8.5pt; color: #5A6472; margin-top: 6pt; }
+.ok { color: #0B6B5B; font-weight: 700; }
+.bad { color: #8F1F1F; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="kop">
+  <div class="label">Laporan antarmuka dan perbaikan login</div>
+  <h1>Peminjaman Ruang Kelas</h1>
+  <div class="sub">Gedung tiga lantai, 15 ruang (RK1.1 sampai RK3.5). Laravel 13, PostgreSQL 18.</div>
+  <div class="meta">20 Desember 2026 &middot; seluruh angka diukur ulang setelah perubahan terakhir &middot; demo: comes-cms-act-shoe.trycloudflare.com</div>
+</div>
+
+<h2><span class="no">01</span>Ringkasan</h2>
+<p class="lead">Login yang gagal saat dicoba lewat alamat publik sudah diperbaiki. Penyebabnya bukan kredensial dan bukan basis data: aplikasi berjalan di belakang tunnel HTTPS, sementara Laravel menganggap koneksinya HTTP, sehingga formulir dibuat dengan alamat <em>http</em> di halaman <em>https</em> dan peramban menolak mengirimkannya. Perbaikannya satu tempat, yaitu mempercayai header proxy.</p>
+<p class="lead">Antarmuka juga dirombak ulang: bentuk papan tetap matriks di layar lebar dan daftar di ponsel, tetapi blok jadwal sekarang tampil sebagai satu blok berlabel, formulir pengajuan memeriksa bentrok sebelum dikirim, dan seluruh kalimat pengantar yang panjang dihapus. Teks akun contoh di halaman login juga dihapus.</p>
+<p class="lead">Hasil verifikasi: overflow mendatar 0 pada empat lebar uji, 0 kontrol di bawah 44 piksel, kontras terendah 5,7:1, em dash 0, dan 16 uji otomatis lulus dengan 79 asersi.</p>
+
+<h2><span class="no">02</span>Perbaikan login, penyebab dan buktinya</h2>
+<p>Gejala: menekan tombol Masuk tidak memindahkan halaman. Di konsol peramban muncul peringatan bahwa formulir dikirim lewat koneksi tidak aman.</p>
+<table class="org">
+  <tr><th>Pemeriksaan</th><th>Hasil</th></tr>
+  <tr><td class="p">Alamat tujuan formulir sebelum perbaikan</td><td>http://comes-cms-act-shoe.trycloudflare.com/masuk (halaman disajikan lewat https)</td></tr>
+  <tr><td class="p">Akibat di peramban</td><td>Pengiriman dihentikan, halaman tetap di /masuk</td></tr>
+  <tr><td class="p">Penyebab</td><td>Laravel tidak membaca header X-Forwarded-Proto dari tunnel, jadi skema dianggap http</td></tr>
+  <tr><td class="p">Perbaikan</td><td>trustProxies pada bootstrap/app.php untuk header Forwarded (for, host, port, proto)</td></tr>
+  <tr><td class="p">Sesudah perbaikan</td><td>Alamat formulir https, login berhasil, diarahkan ke /peminjaman</td></tr>
+</table>
+<p class="note">Kredensial yang diuji: mahasiswa@kampus.test dengan sandi bawaan seeder. Ini akun contoh untuk pengujian, bukan data produksi.</p>
+
+<h2><span class="no">03</span>Perubahan antarmuka</h2>
+<ul>
+  <li><strong>Blok jadwal, bukan kotak per 30 menit.</strong> Slot berurutan dengan status sama digabung menjadi satu sel: satu blok "Kuliah" sepanjang dua jam, satu blok "Tutup". Alasan: deretan huruf K yang sama tidak menambah informasi, sedangkan blok berlabel terbaca sekali lihat.</li>
+  <li><strong>Jadwal kosong bisa diklik.</strong> Sel kosong menampilkan rentang jamnya saat disorot, dan klik membuka formulir dengan ruang, tanggal, dan jam sudah terisi.</li>
+  <li><strong>Formulir memeriksa bentrok lebih dulu.</strong> Pratinjau memuat status slot ruang dan tanggal terpilih, menandai rentang yang dipilih, dan menonaktifkan tombol kirim bila rentang itu bentrok dengan kuliah, peminjaman, atau penutupan. Tanpa JavaScript, tombol tetap aktif dan server yang menolak.</li>
+  <li><strong>Tanggal dipilih dari daftar.</strong> Pilihan 14 hari ke depan untuk papan dan 30 hari untuk pengajuan, dengan nama hari Indonesia. Ini juga menghapus format tanggal Amerika yang muncul dari isian tanggal bawaan peramban.</li>
+  <li><strong>Kartu ruang di ponsel menyebut sebab.</strong> Selain rentang kosong, kartu menampilkan apa yang memakai jam lain: "Kuliah 10.00-12.00", "Tutup 13.00-16.00".</li>
+  <li><strong>Kalimat pengantar dihapus.</strong> Setiap halaman hanya memuat judul, satu baris keterangan, dan data. Teks akun contoh di halaman login dihapus, begitu juga catatan kaki yang menjelaskan data.</li>
+  <li><strong>Palet dan tipografi.</strong> Satu keluarga huruf sistem, aksen hijau tua, permukaan putih di atas latar abu muda. Tidak ada gradien, bayangan berlebih, atau ikon stok.</li>
+</ul>
+
+<h2><span class="no">04</span>Bukti terukur</h2>
+<p>Diukur pada aplikasi berjalan (port 8085), setelah cache tampilan dibersihkan dan layanan di-restart. Tanggal uji 22 Desember 2026 karena memuat dua penutupan ruang.</p>
+<table class="org">
+  <tr><th>Lebar</th><th>Tampilan</th><th class="t">Overflow</th><th class="t">Kontrol &lt; 44px</th></tr>
+  <tr><td class="p">390 px</td><td>daftar kartu</td><td class="t">0</td><td class="t">0</td></tr>
+  <tr><td class="p">820 px</td><td>matriks</td><td class="t">0</td><td class="t">0</td></tr>
+  <tr><td class="p">1024 px</td><td>matriks</td><td class="t">0</td><td class="t">0</td></tr>
+  <tr><td class="p">1400 px</td><td>matriks</td><td class="t">0</td><td class="t">0</td></tr>
+</table>
+
+<table class="org">
+  <tr><th>Pasangan warna</th><th>Nilai</th><th class="t">Rasio</th></tr>
+  <tr><td class="p">Teks utama di atas putih</td><td>#0E1521 / #FFFFFF</td><td class="t">18,3:1</td></tr>
+  <tr><td class="p">Teks sekunder</td><td>#5A6472 / #FFFFFF</td><td class="t">6,0:1</td></tr>
+  <tr><td class="p">Putih di atas aksen</td><td>#FFFFFF / #0B6B5B</td><td class="t">6,4:1</td></tr>
+  <tr><td class="p">Blok kosong</td><td>#0B6B5B / #E8F5EF</td><td class="t">5,7:1</td></tr>
+  <tr><td class="p">Blok kuliah</td><td>#3A4657 / #EEF1F6</td><td class="t">8,5:1</td></tr>
+  <tr><td class="p">Blok dipinjam</td><td>#8A4B08 / #FFF1E0</td><td class="t">6,1:1</td></tr>
+  <tr><td class="p">Blok menunggu</td><td>#6B5300 / #FEF7DC</td><td class="t">6,8:1</td></tr>
+  <tr><td class="p">Blok tutup</td><td>#8F1F1F / #FDE8E8</td><td class="t">7,5:1</td></tr>
+</table>
+
+<table class="org">
+  <tr><th>Butir</th><th>Bukti</th><th class="t">Hasil</th></tr>
+  <tr><td class="p">Em dash di seluruh teks</td><td>grep pada resources/views, app, routes</td><td class="t">0</td></tr>
+  <tr><td class="p">Fokus keyboard</td><td>Tab sungguhan sampai kontrol berikutnya</td><td class="t">outline 2px tinta</td></tr>
+  <tr><td class="p">Sasaran sentuh</td><td>semua kontrol terlihat, empat lebar</td><td class="t">0 di bawah 44px</td></tr>
+  <tr><td class="p">Kolom tabel</td><td>kepala 34 kolom, badan 34 kolom</td><td class="t">sejajar</td></tr>
+  <tr><td class="p">Keadaan kosong dan galat</td><td>papan tanpa ruang, riwayat kosong, validasi formulir</td><td class="t">tersedia</td></tr>
+</table>
+
+<h2><span class="no">05</span>Alur yang diklik satu per satu</h2>
+<table class="org">
+  <tr><th style="width:36%">Kontrol</th><th>Hasil</th></tr>
+  <tr><td class="p">Login lewat alamat publik</td><td>Berhasil, masuk ke /peminjaman</td></tr>
+  <tr><td class="p">Panah hari, Hari ini, pilihan tanggal</td><td>Papan dihitung ulang untuk tanggal terpilih</td></tr>
+  <tr><td class="p">Klik blok kosong di matriks</td><td>Formulir terbuka dengan ruang, tanggal, dan jam terisi</td></tr>
+  <tr><td class="p">Ubah jam ke rentang yang bentrok</td><td>Peringatan "09.00-10.00 kuliah, pilih jam lain", tombol kirim nonaktif</td></tr>
+  <tr><td class="p">Ubah jam ke rentang kosong</td><td>"2 jam, tersedia", tombol kirim aktif kembali</td></tr>
+  <tr><td class="p">Kirim pengajuan</td><td>Tersimpan berstatus menunggu, muncul di riwayat</td></tr>
+  <tr><td class="p">Batalkan</td><td>Status berubah menjadi dibatalkan</td></tr>
+  <tr><td class="p">Setujui dan Tolak (pengelola)</td><td>Status berubah, alasan penolakan tercatat</td></tr>
+  <tr><td class="p">Impor CSV 50 baris</td><td>47 masuk, 3 gagal dengan nomor baris</td></tr>
+  <tr><td class="p">Keluar</td><td>Sesi berakhir, kembali sebagai tamu</td></tr>
+</table>
+
+<h2><span class="no">06</span>Uji otomatis</h2>
+<p><span class="ok">16 tes lulus, 0 gagal, 79 asersi, 1,4 detik</span> pada PostgreSQL 18.7.</p>
+<table class="org">
+  <tr><th>Berkas</th><th>Cakupan</th><th class="t">Tes</th></tr>
+  <tr><td class="p">PublicBoardTest</td><td>Papan tanpa login, nama peminjam tidak tampil, keadaan kosong</td><td class="t">2</td></tr>
+  <tr><td class="p">BookingFlowTest</td><td>Pengajuan, bentrok jadwal, batas durasi dan jam, setujui, batal milik orang lain, otorisasi peran</td><td class="t">6</td></tr>
+  <tr><td class="p">ConcurrencyTest</td><td>Dua koneksi basis data, constraint EXCLUDE menolak dengan SQLSTATE 23P01, penolakan lewat HTTP</td><td class="t">2</td></tr>
+  <tr><td class="p">ScheduleImportTest</td><td>Impor 50 baris dengan 3 rusak, nomor baris 8, 24, 42</td><td class="t">2</td></tr>
+  <tr><td class="p">AvailabilityApiTest</td><td>Endpoint ketersediaan: 32 slot, tanpa nama peminjam, ruang nonaktif ditolak</td><td class="t">2</td></tr>
+  <tr><td class="p">AvailabilityServiceTest</td><td>Pemadatan slot kosong menjadi rentang jam</td><td class="t">2</td></tr>
+</table>
+
+<h2><span class="no">07</span>Hasil gate</h2>
+<p>Seluruh butir gate berlalu: tanpa em dash, tanpa overflow mendatar, tanpa angka karangan, navigasi hanya menuju rute yang ada, kontras terukur, tidak ada kontrol mati, keadaan kosong dan galat tersedia, fokus keyboard terlihat, CSS di sumber, judul dan landmark lengkap, serta tidak ada klaim keamanan atau performa yang tidak diukur.</p>
+
+<h2><span class="no">08</span>Batasan yang dinyatakan terbuka</h2>
+<ul>
+  <li>Jadwal kuliah pada basis data adalah data contoh dari seeder. Jalur impor CSV sudah tersedia untuk data sebenarnya dari BAAK.</li>
+  <li>Uji konkurensi membuktikan penolakan di lapis basis data dan lapis HTTP, tetapi tidak menjalankan dua permintaan HTTP yang benar-benar paralel dalam milidetik yang sama.</li>
+  <li>Pengukuran dilakukan pada satu peramban (Chromium) di empat lebar. Belum ada uji beban dan belum diuji di Safari atau Firefox.</li>
+  <li>Alamat demo memakai tunnel sementara. Untuk produksi, aplikasi perlu dijalankan di belakang nginx dengan HTTPS tetap dan APP_URL yang sesuai.</li>
+</ul>
+
+<h2><span class="no">09</span>Lampiran</h2>
+<div class="figs">
+  <div style="width:66%">
+    <figure class="shot">
+      <img src="ui-board-desktop.png" alt="Papan ketersediaan pada lebar 1400 piksel: matriks 15 ruang, blok kuliah dan tutup berlabel.">
+      <figcaption>Papan 1400 piksel. Blok jadwal menyatu dan berlabel, sel kosong bisa diklik.</figcaption>
+    </figure>
+  </div>
+  <div style="width:34%">
+    <figure class="shot">
+      <img src="ui-board-mobile.png" alt="Papan pada lebar 390 piksel: kartu ruang dengan rentang kosong dan keterangan jam terpakai.">
+      <figcaption>Papan 390 piksel. Daftar kartu, bukan tabel diperkecil.</figcaption>
+    </figure>
+  </div>
+</div>
+<figure class="shot" style="margin-top:10pt">
+  <img src="ui-peminjaman.png" alt="Halaman pengajuan dengan pratinjau ketersediaan bersumbu jam dan status dua jam tersedia.">
+  <figcaption>Halaman pengajuan. Pratinjau menandai rentang terpilih dan menyatakan hasil pemeriksaan sebelum dikirim.</figcaption>
+</figure>
+
+<div class="note">Berkas proyek: /home/ubuntu/ruang-kelas. Arah desain: DESIGN.md. Hasil uji dan click-through: docs/TEST-RESULTS.md.</div>
+
+</body>
+</html>
