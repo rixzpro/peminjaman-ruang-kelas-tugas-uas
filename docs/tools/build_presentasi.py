@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Membangun dek seminar proposal 8 slide dari teks Presentasi Kelompok 15.
+"""Membangun dek seminar proposal 8 slide dari teks Presentasi Kelompok 1.
 
 Gaya mengikuti templat "Modern Geometris Biru Putih": latar putih, panel krem,
 aksen navy dan biru pucat, garis titik teal, heksagon dan segitiga datar.
-Isi diambil apa adanya dari dek Kelompok 15 (helpdesk tiket layanan).
+Isi diambil apa adanya dari dek Kelompok 1 (helpdesk tiket layanan).
 """
 from pptx import Presentation
 from pptx.util import Inches, Pt, Emu
@@ -97,7 +97,7 @@ def hexes(s, ops):
         rect(s, x, y, w, h, fill=fill, line=line, shape=MSO_SHAPE.HEXAGON, lw=lw)
 
 
-def footer(s, n, label="Project Akhir PBKK • Kelompok 15 • Informatika Universitas Bengkulu (2026)"):
+def footer(s, n, label="Project Akhir PBKK • Kelompok 1 • Informatika Universitas Bengkulu (2026)"):
     rect(s, 0.6, 6.92, 12.13, 0.012, fill=LINE)
     text(s, 0.6, 7.0, 9.2, 0.3, label, size=8.5, color=MUTED)
     text(s, 11.2, 7.0, 1.55, 0.3, f"{n} / 8", size=8.5, color=MUTED, align=PP_ALIGN.RIGHT)
@@ -156,7 +156,7 @@ text(s, 1.05, 3.62, 8.1, 1.1,
      "Eskalasi Service Level Agreement Terjadwal", size=13, color=INK, line=1.2)
 text(s, 1.05, 4.62, 8.1, 0.3, "Laravel 13 + PHP 8.5  •  MVC, Service & Policy Layer", size=10.5, color=MUTED)
 text(s, 1.05, 5.05, 8.1, 0.3, "19 uji PHPUnit  •  103 assertions  •  RBAC sisi server", size=10.5, color=MUTED)
-text(s, 1.05, 5.62, 8.1, 0.3, "Seminar Proposal  •  Kelompok 15  •  2026", size=10.5, bold=True, color=NAVY)
+text(s, 1.05, 5.62, 8.1, 0.3, "Seminar Proposal  •  Kelompok 1  •  2026", size=10.5, bold=True, color=NAVY)
 
 text(s, 7.35, 5.35, 4.6, 0.3, "DISUSUN OLEH", size=8.5, bold=True, color=TEAL, align=PP_ALIGN.RIGHT)
 text(s, 6.9, 5.62, 5.05, 1.15,
@@ -441,8 +441,8 @@ text(s, 0.6, 6.25, 7.2, 0.55,
        {"size": 8.3, "color": MUTED, "space": 0})])
 text(s, 7.9, 6.2, 4.83, 0.6,
      [("Terima kasih", {"size": 16, "bold": True, "color": NAVY, "align": PP_ALIGN.RIGHT, "space": 1}),
-      ("Kelompok 15 · Informatika Universitas Bengkulu", {"size": 8.8, "color": MUTED, "align": PP_ALIGN.RIGHT, "space": 0})])
+      ("Kelompok 1 · Informatika Universitas Bengkulu", {"size": 8.8, "color": MUTED, "align": PP_ALIGN.RIGHT, "space": 0})])
 
-out = "/home/ubuntu/ruang-kelas/docs/Presentasi_Seminar_Proposal_Kelompok_15.pptx"
+out = "/home/ubuntu/ruang-kelas/docs/Presentasi_Helpdesk_Kelompok_1.pptx"
 prs.save(out)
 print("tersimpan:", out, "| slide:", len(prs.slides.__iter__.__self__._sldIdLst))

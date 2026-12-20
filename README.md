@@ -1,6 +1,6 @@
 # Peminjaman Ruang Kelas dengan Papan Ketersediaan
 
-Project Akhir, Pemrograman Berbasis Kerangka Kerja (TUGAS UAS), Kelompok 15. Laravel 13 + PostgreSQL 18.
+Project Akhir, Pemrograman Berbasis Kerangka Kerja (TUGAS UAS), Kelompok 1. Laravel 13 + PostgreSQL 18.
 
 Repositori: https://github.com/rixzpro/peminjaman-ruang-kelas-tugas-uas
 
