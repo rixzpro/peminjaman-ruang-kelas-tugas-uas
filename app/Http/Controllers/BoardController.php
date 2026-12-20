@@ -23,6 +23,15 @@ class BoardController extends Controller
         $lantai = in_array((string) $lantai, ['1', '2', '3'], true) ? (int) $lantai : null;
 
         $board = $this->availability->board($tanggal);
+
+        // Posisi jam sekarang, hanya kalau yang dilihat memang hari ini.
+        $sekarang = CarbonImmutable::now();
+        $menitSekarang = $sekarang->hour * 60 + $sekarang->minute;
+        $slotSekarang = ($tanggal->isSameDay($sekarang)
+            && $menitSekarang >= AvailabilityService::OPEN_MINUTES
+            && $menitSekarang < AvailabilityService::CLOSE_MINUTES)
+            ? intdiv($menitSekarang - AvailabilityService::OPEN_MINUTES, AvailabilityService::SLOT_MINUTES)
+            : null;
         if ($lantai !== null) {
             $board = $board->filter(fn ($row) => (int) $row['room']->floor === $lantai)->values();
         }
@@ -38,6 +47,8 @@ class BoardController extends Controller
                 range(AvailabilityService::OPEN_MINUTES, AvailabilityService::CLOSE_MINUTES - AvailabilityService::SLOT_MINUTES, AvailabilityService::SLOT_MINUTES)
             ),
             'lantai' => $lantai,
+            'slotSekarang' => $slotSekarang,
+            'menitSekarang' => $menitSekarang,
             'lantaiTersedia' => \App\Models\Room::query()->where('is_active', true)
                 ->distinct()->orderBy('floor')->pluck('floor')->all(),
             'totalRuang' => $board->count(),

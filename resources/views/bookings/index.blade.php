@@ -60,6 +60,8 @@
         <form method="post" action="{{ route('peminjaman.store') }}" class="card pad" id="form-pengajuan">
             @csrf
 
+            <h3 class="step">1 · Ruang dan tanggal</h3>
+
             <div class="grid6">
                 <div class="field span3">
                     <label for="room_id">Ruang</label>
@@ -85,6 +87,11 @@
                     @error('date') <div class="err-msg">{{ $message }}</div> @enderror
                 </div>
 
+            </div>
+
+            <h3 class="step">2 · Jam pemakaian</h3>
+
+            <div class="grid6">
                 <div class="field span2">
                     <label for="start_time">Mulai</label>
                     <select id="start_time" name="start_time" required>
@@ -115,6 +122,8 @@
                     </select>
                 </div>
             </div>
+
+            <h3 class="step">3 · Keperluan</h3>
 
             <div class="field">
                 <div class="preview">

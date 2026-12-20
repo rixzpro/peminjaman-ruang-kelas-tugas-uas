@@ -69,6 +69,9 @@
         <li><span class="key c-dipinjam" aria-hidden="true">P</span> dipinjam</li>
         <li><span class="key c-menunggu" aria-hidden="true">M</span> menunggu</li>
         <li><span class="key c-tutup" aria-hidden="true">T</span> tutup</li>
+        @if($slotSekarang !== null)
+            <li><span class="now-key" aria-hidden="true"></span> jam sekarang</li>
+        @endif
     </ul>
 
     @if($board->isEmpty())
@@ -105,10 +108,13 @@
                                 @php
                                     $lebar = $run['span'];
                                     $kelasGaris = $run['index'] % 2 === 0 ? 'hour-start' : '';
+                                    $sedangBerjalan = $slotSekarang !== null
+                                        && $run['start'] <= $menitSekarang
+                                        && $menitSekarang < $run['end'];
                                 @endphp
 
                                 @if($run['status'] === 'kosong')
-                                    <td colspan="{{ $lebar }}" class="run c-kosong {{ $kelasGaris }}">
+                                    <td colspan="{{ $lebar }}" class="run c-kosong {{ $kelasGaris }} {{ $sedangBerjalan ? 'now' : '' }}">
                                         @auth
                                             <a class="run-link"
                                                href="{{ route('peminjaman.index', ['ruang' => $row['room']->id, 'tanggal' => $tanggal->toDateString(), 'mulai' => \App\Services\AvailabilityService::minutesToLabel($run['start'])]) }}"
@@ -123,7 +129,7 @@
                                         @endauth
                                     </td>
                                 @else
-                                    <td colspan="{{ $lebar }}" class="run c-{{ $run['status'] }} {{ $kelasGaris }}"
+                                    <td colspan="{{ $lebar }}" class="run c-{{ $run['status'] }} {{ $kelasGaris }} {{ $sedangBerjalan ? 'now' : '' }}"
                                         title="{{ $nama[$run['status']] }} {{ str_replace(':', '.', $run['label']) }}">
                                         @if($lebar >= 4)
                                             <span class="run-name">{{ $nama[$run['status']] }}</span>

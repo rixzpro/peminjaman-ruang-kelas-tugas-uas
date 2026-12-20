@@ -5,6 +5,10 @@
 @section('content')
     <div class="auth-wrap">
         <div class="auth">
+            <div style="display:flex;justify-content:center;margin-bottom:14px">
+                <img src="{{ asset('icon.svg') }}" alt="" width="44" height="44" style="border-radius:11px">
+            </div>
+
             <form method="post" action="{{ url('/masuk') }}" class="card pad">
                 @csrf
                 <h1 style="font-size:18px;margin-bottom:16px">Masuk</h1>

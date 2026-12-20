@@ -4,24 +4,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Peminjaman Ruang Kelas')</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('icon.svg') }}">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
+    <meta name="theme-color" content="#1d4ed8">
     <style>
         :root {
+            /* Palet biru dominan. Setiap pasangan diukur, bukan diperkirakan:
+               ink 17,85:1 · muted 5,64:1 · putih di atas biru 6,70:1. */
             --surface: #ffffff;
-            --page: #f7f8fa;
-            --ink: #0e1521;
-            --muted: #5a6472;
-            --line: #e4e8ef;
-            --line-strong: #cfd6e0;
-            --accent: #0b6b5b;
-            --accent-hover: #095548;
-            --accent-soft: #e8f5ef;
-            --danger: #a3262c;
+            --page: #f4f7fc;
+            --ink: #0f172a;
+            --muted: #5a6880;
+            --line: #dde5f0;
+            --line-strong: #c3cfe0;
+            --accent: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-soft: #e8effd;
+            --danger: #b3261e;
 
-            --s-kosong-bg: #dff0e7;   --s-kosong-ink: #0b6b5b;
-            --s-kuliah-bg: #e2e7ef;   --s-kuliah-ink: #33404f;
-            --s-dipinjam-bg: #fbe2c6; --s-dipinjam-ink: #7d4206;
-            --s-menunggu-bg: #fcefc0; --s-menunggu-ink: #5f4900;
-            --s-tutup-bg: #fadada;    --s-tutup-ink: #861c1c;
+            --s-kosong-bg: #e7f0fe;   --s-kosong-ink: #1d4ed8;
+            --s-kuliah-bg: #e8edf5;   --s-kuliah-ink: #33415c;
+            --s-dipinjam-bg: #fff0dc; --s-dipinjam-ink: #8a4b08;
+            --s-menunggu-bg: #fef6cf; --s-menunggu-ink: #6b5300;
+            --s-tutup-bg: #fbe0e0;    --s-tutup-ink: #8f1f1f;
 
             --sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
             --r-card: 10px;
@@ -61,11 +66,7 @@
         header.app .bar { display: flex; align-items: center; gap: 14px; height: 58px; }
         .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; min-height: 44px; padding-right: 4px; }
         .brand:hover { text-decoration: none; }
-        .brand .mark {
-            width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: #fff;
-            display: inline-flex; align-items: center; justify-content: center;
-            font-size: 12px; font-weight: 700; letter-spacing: .01em;
-        }
+        .brand .mark { width: 28px; height: 28px; display: block; border-radius: 7px; }
         .brand .name { font-size: 14.5px; white-space: nowrap; }
         nav.app-nav { display: flex; gap: 2px; margin-left: auto; }
         nav.app-nav a, nav.app-nav button {
@@ -91,6 +92,8 @@
         .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); }
         .card.pad { padding: 18px; }
 
+        .step { font-size: 13px; font-weight: 600; color: var(--muted); margin: 2px 0 10px;
+                letter-spacing: .02em; }
         .ringkas { font-size: 13.5px; color: var(--muted); margin: 0 0 12px; padding: 10px 12px;
                    background: #f7f9fb; border: 1px dashed var(--line-strong); border-radius: var(--r-ctl); }
         .ringkas b { color: var(--ink); font-weight: 600; }
@@ -199,6 +202,9 @@
         .run-link:focus-visible { outline-offset: -3px; }
         .run-tip { font-size: 11px; font-weight: 600; opacity: 0; }
         .run-link:hover .run-tip, .run-link:focus-visible .run-tip { opacity: 1; }
+        td.run.now { box-shadow: inset 3px 0 0 0 var(--accent); }
+        a.run-link.now { background: #d8e6fd; }
+        .now-key { display: inline-block; width: 3px; height: 20px; background: var(--accent); border-radius: 2px; }
         .run-name { font-size: 11.5px; }
         .run-letter { font-size: 11.5px; }
         .c-kosong { background: var(--s-kosong-bg); }
@@ -310,7 +316,7 @@
 <header class="app">
     <div class="shell bar">
         <a class="brand" href="{{ route('board') }}">
-            <span class="mark" aria-hidden="true">RK</span>
+            <img class="mark" src="{{ asset('icon.svg') }}" alt="" width="28" height="28">
             <span class="name">Ruang Kelas</span>
         </a>
 
@@ -330,6 +336,7 @@
         </nav>
 
         @auth
+            <a class="btn sm" href="{{ route('peminjaman.index') }}" style="margin-left:6px">Ajukan</a>
             <div class="user">
                 <span class="avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}</span>
                 <span class="who">{{ auth()->user()->name }}</span>
