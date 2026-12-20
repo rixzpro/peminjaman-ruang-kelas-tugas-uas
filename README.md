@@ -105,6 +105,23 @@ Laravel yang sama bisa dijalankan di Windows tanpa perubahan kode:
 5. `php artisan test` untuk menjalankan 13 uji. Uji WAJIB memakai PostgreSQL (lihat `phpunit.xml`),
    bukan SQLite, karena constraint `EXCLUDE` tidak ada di SQLite.
 
+## Dokumen dan bukti
+
+| Berkas | Isi |
+|---|---|
+| `docs/Proposal_1_Halaman.pdf` | proposal satu halaman (juga versi `.md`) |
+| `docs/Laporan_Kelompok.pdf` | laporan 6 halaman: masalah, asumsi, alternatif, arsitektur, implementasi, inovasi, hasil uji, efektivitas, revisi, referensi |
+| `docs/Laporan_Antarmuka.pdf` | laporan verifikasi antarmuka dan perbaikan login |
+| `docs/erd.svg` | ERD enam entitas, dibuat ulang dari data lewat `docs/tools/make_diagrams.py` |
+| `docs/arsitektur.svg` | diagram arsitektur berlapis |
+| `docs/TEST-RESULTS.md` | hasil uji terukur, click-through, batasan |
+| `docs/logbook.md` | logbook pekerjaan harian |
+| `docs/refleksi-individu.md` | refleksi 200-300 kata per anggota |
+| `database/seeders/data/jadwal-contoh.csv` | contoh CSV impor jadwal |
+
+Skema basis data: `database/migrations` (6 tabel, 2 constraint EXCLUDE, kolom peran).
+Data contoh: `database/seeders` (15 ruang tiga lantai, 22 jadwal, 2 penutupan, 4 akun).
+
 ## Catatan teknis
 
 - Constraint `bookings_no_overlap` memakai `tsrange(date + start_time, date + end_time)`

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Proposal Satu Halaman - Peminjaman Ruang Kelas</title>
+<style>
+@page { size: A4; margin: 13mm 15mm 13mm 15mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1B1A17; font: 9.8pt/1.45 "Segoe UI", Arial, sans-serif; }
+h1 { font-size: 16pt; margin: 0 0 2pt; letter-spacing: -0.01em; }
+.sub { font-size: 9pt; color: #5A6472; }
+h2 { font-size: 10pt; margin: 9pt 0 2pt; text-transform: uppercase; letter-spacing: .09em; color: #0B6B5B; }
+p { margin: 3pt 0 0; text-align: justify; }
+ol { margin: 3pt 0 0 14pt; padding: 0; }
+li { margin-bottom: 3pt; text-align: justify; }
+code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f4f6f8; padding: 0 2pt; }
+.hd { border-bottom: 1.6pt solid #0B6B5B; padding-bottom: 6pt; }
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1>Peminjaman Ruang Kelas dengan Papan Ketersediaan</h1>
+  <div class="sub">Project Akhir, Pemrograman Berbasis Kerangka Kerja &middot; Laravel 13 &middot; PostgreSQL 18 &middot; Anggota: [isi nama dan NPM]</div>
+</div>
+
+<h2>Masalah</h2>
+<p>Untuk mengetahui ruang kelas yang kosong, orang bertanya ke bagian akademik, ke petugas gedung, atau menebak dari jadwal yang tertempel di pintu. Jawaban datang lambat dan sering salah karena jadwal kuliah berubah dan peminjaman lain tidak tercatat di tempat yang sama. Akibatnya ruang kosong tidak terpakai sementara orang lain mencari tempat, peminjaman ganda terjadi, dan tidak ada catatan siapa menyetujui apa.</p>
+
+<h2>Yang dibangun</h2>
+<p>Satu aplikasi web dengan tiga peran (mahasiswa, pengelola, admin) dan satu halaman publik tanpa akun. Papan ketersediaan menampilkan matriks 15 ruang kali 32 slot 30 menit untuk satu tanggal. Peminjaman diajukan dari slot yang kosong, lalu diputuskan pengelola dengan catatan siapa dan kapan.</p>
+
+<h2>Tiga hal yang membuatnya bukan CRUD</h2>
+<ol>
+  <li><b>Ketersediaan tidak disimpan, tetapi dihitung.</b> Jam operasional 06.00-22.00 dikurangi jadwal kuliah, peminjaman disetujui, dan penutupan ruang. Tidak ada kolom status yang bisa basi.</li>
+  <li><b>Bentrok dicegah di basis data, bukan di controller.</b> <code>EXCLUDE USING gist (room_id WITH =, tsrange(date + start_time, date + end_time) WITH &amp;&amp;) WHERE status = 'disetujui'</code>. Dua pengajuan bersamaan tidak bisa dua-duanya tersimpan.</li>
+  <li><b>Papan publik tanpa akun dan tanpa nama peminjam.</b> Hanya status dan jenis kegiatan yang tampil, sehingga orang bisa memeriksa tanpa login namun privasi pemohon terjaga.</li>
+</ol>
+
+<h2>Lingkup data</h2>
+<p>Enam entitas: <b>users</b>, <b>rooms</b>, <b>course_schedules</b>, <b>bookings</b>, <b>booking_logs</b>, <b>room_blackouts</b>. Data awal 15 ruang pada tiga lantai (RK1.1 sampai RK3.5), 22 jadwal kuliah, dan 2 penutupan ruang. Jadwal dapat diimpor dari CSV BAAK, dan baris rusak dilaporkan tanpa menggagalkan seluruh berkas.</p>
+
+<h2>Rencana uji</h2>
+<p>Delapan skenario: papan tanpa login (T1), pengajuan slot kosong (T2), bentrok jadwal kuliah (T3), dua pengajuan bersamaan (T4), batas durasi dan jam (T5), membatalkan milik orang lain (T6), persetujuan pengelola (T7), impor 50 baris dengan 3 baris rusak (T8). Tiga di antaranya diuji otomatis: T3, T4 dengan dua koneksi basis data, dan T6.</p>
+
+<h2>Rencana kerja sepuluh hari</h2>
+<p>Hari 1-2 skema dan migrasi termasuk constraint. Hari 3-4 layanan ketersediaan dan aturan pengajuan. Hari 5-6 antarmuka papan dan formulir. Hari 7 persetujuan dan log. Hari 8 impor CSV. Hari 9 uji otomatis dan perbaikan. Hari 10 laporan, diagram, dan presentasi.</p>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+<path d="M0 0 L7 3.2 L0 6.4 z" fill="#0b6b5b"/></marker></defs>
+<rect width="900" height="560" fill="#ffffff"/>
+
+<rect x="30" y="30" width="230" height="96" rx="7" fill="#f7f8fa" stroke="#c9d0db"/>
+<text x="44" y="51" font-family="Segoe UI" font-size="12.5" font-weight="700" fill="#0e1521">Peramban</text>
+<text x="44" y="70" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Pengunjung tanpa akun</text>
+<text x="44" y="85" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Mahasiswa, pengelola, admin</text>
+<text x="44" y="100" font-family="Segoe UI" font-size="10.5" fill="#5a6472">HTTPS lewat reverse proxy</text>
+
+<rect x="330" y="30" width="260" height="150" rx="7" fill="#e8f5ef" stroke="#c9d0db"/>
+<text x="344" y="51" font-family="Segoe UI" font-size="12.5" font-weight="700" fill="#0e1521">Lapisan HTTP (Laravel)</text>
+<text x="344" y="70" font-family="Segoe UI" font-size="10.5" fill="#5a6472">routes/web.php</text>
+<text x="344" y="85" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Middleware auth, gate peran</text>
+<text x="344" y="100" font-family="Segoe UI" font-size="10.5" fill="#5a6472">BoardController, BookingController</text>
+<text x="344" y="115" font-family="Segoe UI" font-size="10.5" fill="#5a6472">ManagerController, ScheduleImportController</text>
+
+<rect x="660" y="30" width="210" height="130" rx="7" fill="#f7f8fa" stroke="#c9d0db"/>
+<text x="674" y="51" font-family="Segoe UI" font-size="12.5" font-weight="700" fill="#0e1521">Antarmuka</text>
+<text x="674" y="70" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Blade, CSS di sumber</text>
+<text x="674" y="85" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Papan matriks dan daftar</text>
+<text x="674" y="100" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Formulir dengan pratinjau</text>
+
+<rect x="330" y="230" width="260" height="175" rx="7" fill="#ffffff" stroke="#c9d0db"/>
+<text x="344" y="251" font-family="Segoe UI" font-size="12.5" font-weight="700" fill="#0e1521">Lapisan domain</text>
+<text x="344" y="270" font-family="Segoe UI" font-size="10.5" fill="#5a6472">AvailabilityService</text>
+<text x="344" y="285" font-family="Segoe UI" font-size="10.5" fill="#5a6472">  slot 30 menit, rentang kosong</text>
+<text x="344" y="300" font-family="Segoe UI" font-size="10.5" fill="#5a6472">BookingService</text>
+<text x="344" y="315" font-family="Segoe UI" font-size="10.5" fill="#5a6472">  aturan, setujui, tolak, batal</text>
+<text x="344" y="330" font-family="Segoe UI" font-size="10.5" fill="#5a6472">ScheduleImportService</text>
+<text x="344" y="345" font-family="Segoe UI" font-size="10.5" fill="#5a6472">  impor per baris, laporan galat</text>
+
+<rect x="330" y="445" width="260" height="90" rx="7" fill="#f7f8fa" stroke="#c9d0db"/>
+<text x="344" y="466" font-family="Segoe UI" font-size="12.5" font-weight="700" fill="#0e1521">Model Eloquent</text>
+<text x="344" y="485" font-family="Segoe UI" font-size="10.5" fill="#5a6472">User, Room, CourseSchedule</text>
+<text x="344" y="500" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Booking, BookingLog, RoomBlackout</text>
+
+<rect x="660" y="230" width="210" height="175" rx="7" fill="#e8f5ef" stroke="#c9d0db"/>
+<text x="674" y="251" font-family="Segoe UI" font-size="12.5" font-weight="700" fill="#0e1521">PostgreSQL 18</text>
+<text x="674" y="270" font-family="Segoe UI" font-size="10.5" fill="#5a6472">6 tabel relasional</text>
+<text x="674" y="285" font-family="Segoe UI" font-size="10.5" fill="#5a6472">EXCLUDE USING gist</text>
+<text x="674" y="300" font-family="Segoe UI" font-size="10.5" fill="#5a6472">  bookings_no_overlap</text>
+<text x="674" y="315" font-family="Segoe UI" font-size="10.5" fill="#5a6472">  blackouts_no_overlap</text>
+<text x="674" y="330" font-family="Segoe UI" font-size="10.5" fill="#5a6472">btree_gist</text>
+
+<rect x="30" y="230" width="230" height="120" rx="7" fill="#f7f8fa" stroke="#c9d0db"/>
+<text x="44" y="251" font-family="Segoe UI" font-size="12.5" font-weight="700" fill="#0e1521">Berkas jadwal</text>
+<text x="44" y="270" font-family="Segoe UI" font-size="10.5" fill="#5a6472">CSV dari BAAK</text>
+<text x="44" y="285" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Unggah lewat /impor-jadwal</text>
+<text x="44" y="300" font-family="Segoe UI" font-size="10.5" fill="#5a6472">Baris rusak dilaporkan</text>
+
+<path d="M260 78 L330 78" stroke="#0b6b5b" stroke-width="1.5" marker-end="url(#a)"/><text x="301.0" y="72.0" font-family="Segoe UI" font-size="10" fill="#0b6b5b">HTTP</text>
+<path d="M590 90 L660 90" stroke="#0b6b5b" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M590 300 L660 300" stroke="#0b6b5b" stroke-width="1.5" marker-end="url(#a)"/><text x="631.0" y="294.0" font-family="Segoe UI" font-size="10" fill="#0b6b5b">SQL</text>
+<path d="M460 405 L460 445" stroke="#0b6b5b" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M260 290 L330 290" stroke="#0b6b5b" stroke-width="1.5" marker-end="url(#a)"/><text x="301.0" y="284.0" font-family="Segoe UI" font-size="10" fill="#0b6b5b">CSV</text>
+</svg>

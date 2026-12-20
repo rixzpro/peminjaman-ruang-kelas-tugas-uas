@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Laporan Kelompok - Peminjaman Ruang Kelas</title>
+<style>
+@page { size: A4; margin: 15mm 16mm 16mm 16mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #1B1A17; font: 10pt/1.5 "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+h1 { font-size: 20pt; margin: 0; letter-spacing: -0.02em; line-height: 1.1; }
+h2 { font-size: 12pt; margin: 15pt 0 3pt; padding-top: 7pt; border-top: .8pt solid #D5DAE3; }
+h2 .no { font-size: 8.5pt; color: #0B6B5B; margin-right: 6pt; letter-spacing: .08em; }
+h3 { font-size: 10.5pt; margin: 9pt 0 2pt; }
+p { margin: 4pt 0 0; text-align: justify; }
+ul, ol { margin: 4pt 0 0 14pt; padding: 0; }
+li { margin-bottom: 3pt; text-align: justify; }
+table { width: 100%; border-collapse: collapse; margin-top: 5pt; font-size: 9pt; }
+th { text-align: left; font-size: 7.8pt; text-transform: uppercase; letter-spacing: .07em; color: #5A6472; padding: 0 7pt 4pt 0; border-bottom: .8pt solid #D5DAE3; }
+td { padding: 4pt 7pt 4pt 0; border-bottom: .5pt solid #EDF0F4; vertical-align: top; }
+td.p { font-weight: 600; }
+td.t { text-align: right; white-space: nowrap; }
+.kop { border-bottom: 2pt solid #0B6B5B; padding-bottom: 9pt; }
+.kop .label { font-size: 8pt; letter-spacing: .2em; text-transform: uppercase; color: #5A6472; margin-bottom: 5pt; }
+.kop .sub { font-size: 9.5pt; color: #3B4150; margin-top: 4pt; }
+figure { margin: 7pt 0 0; page-break-inside: avoid; }
+figure img { display: block; width: 100%; height: auto; border: .5pt solid #D5DAE3; }
+figcaption { font-size: 8.3pt; color: #3B4150; margin-top: 3pt; }
+.note { font-size: 8.3pt; color: #5A6472; margin-top: 5pt; }
+code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f4f6f8; padding: 0 2pt; }
+pre { font-family: Consolas, monospace; font-size: 8.4pt; background: #f4f6f8; border-left: 2pt solid #0B6B5B; padding: 6pt 8pt; margin: 5pt 0 0; white-space: pre-wrap; }
+.ok { color: #0B6B5B; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="kop">
+  <div class="label">Laporan kelompok</div>
+  <h1>Peminjaman Ruang Kelas dengan Papan Ketersediaan</h1>
+  <div class="sub">Project Akhir, Pemrograman Berbasis Kerangka Kerja &middot; Laravel 13.48 &middot; PHP 8.5 &middot; PostgreSQL 18.7<br>
+  Anggota: [isi nama dan NPM tiap anggota] &middot; 20 Desember 2026</div>
+</div>
+
+<h2><span class="no">01</span>Masalah</h2>
+<p>Ruang kelas di gedung tiga lantai dipakai bergantian oleh kuliah, kegiatan organisasi, dan rapat. Informasi tentang ruang mana yang kosong tersebar di tiga tempat yang tidak saling bicara: jadwal kuliah di bagian akademik, catatan peminjaman di pengelola gedung, dan pengumuman di pintu ruang. Akibat yang bisa diamati setiap hari:</p>
+<ul>
+  <li>Seseorang berjalan dari lantai satu ke lantai tiga mencari ruang kosong, padahal ada ruang kosong di lantai satu.</li>
+  <li>Dua kegiatan memakai satu ruang pada jam yang sama karena peminjaman lisan tidak tercatat.</li>
+  <li>Ketika terjadi bentrok, tidak ada bukti siapa yang menyetujui lebih dulu, sehingga penyelesaiannya bergantung pada siapa yang datang lebih awal.</li>
+  <li>Pengelola menjawab pertanyaan yang sama berulang kali, padahal jawabannya bisa dihitung dari data yang sudah ada.</li>
+</ul>
+<p>Batasan yang kami ambil: satu gedung, 15 ruang, jam operasional 06.00-22.00, satu institusi. Masalah yang diselesaikan adalah ketidakpastian ketersediaan dan pencatatan keputusan, bukan pembayaran sewa atau optimasi jadwal.</p>
+
+<h2><span class="no">02</span>Asumsi</h2>
+<table>
+  <tr><th style="width:36%">Asumsi</th><th>Konsekuensi bila keliru</th></tr>
+  <tr><td class="p">Slot waktu 30 menit, hari 06.00-22.00 (32 slot)</td><td>Kegiatan di luar jam operasional ditolak. Bila kampus butuh 24 jam, konstanta di <code>AvailabilityService</code> harus diubah dan skema tetap jalan.</td></tr>
+  <tr><td class="p">Jadwal kuliah bersifat tetap per semester, sumbernya BAAK</td><td>Perubahan jadwal mendadak tidak otomatis masuk. Karena itu impor CSV dibuat agar data bisa diperbarui cepat, bukan lewat entri satu per satu.</td></tr>
+  <tr><td class="p">Satu peminjaman maksimal 4 jam dan diajukan paling lambat H-1</td><td>Kegiatan mendadak tidak bisa diajukan lewat aplikasi dan harus lewat pengelola. Ini disengaja agar papan tidak berubah setiap menit.</td></tr>
+  <tr><td class="p">Persetujuan pengelola adalah satu langkah, bukan berjenjang</td><td>Bila kampus menuntut persetujuan berlapis (misalnya kepala gedung dan akademik), alur perlu ditambah tabel keputusan.</td></tr>
+  <tr><td class="p">Pengunjung boleh melihat papan tanpa akun, tanpa nama peminjam</td><td>Bila kebijakan kampus melarang publikasi pemakaian ruang, papan perlu dilindungi login tanpa mengubah struktur data.</td></tr>
+  <tr><td class="p">Basis data PostgreSQL tersedia</td><td>Constraint rentang waktu tidak bisa dipakai di MySQL 5.7 atau SQLite. Bila lingkungan uji hanya SQLite, penjagaan bentrok turun jadi transaksi dan kunci baris, dan itu harus diakui sebagai penurunan mutu.</td></tr>
+  <tr><td class="p">Pengguna memakai peramban modern dan ponsel 390px ke atas</td><td>Tata letak ponsel diuji pada 390px. Di bawah itu papan tetap bisa digeser, tetapi tombol menjadi lebih rapat.</td></tr>
+  <tr><td class="p">Data jadwal pada demo berasal dari seeder</td><td>Angka pada tangkapan layar bukan data kampus sebenarnya. Jalur impor sudah tersedia untuk memuat data asli.</td></tr>
+</table>
+
+<h2><span class="no">03</span>Alternatif yang ditimbang</h2>
+<table>
+  <tr><th style="width:28%">Alternatif</th><th>Alasan tidak dipilih</th><th style="width:26%">Yang akhirnya dipakai</th></tr>
+  <tr><td class="p">Kolom <code>status_kosong</code> pada tabel ruang, diperbarui manual</td><td>Nilai tersimpan selalu bisa basi: jadwal berubah, peminjaman dibatalkan, ruang ditutup, tidak ada yang memperbarui. Sumber kebenaran menjadi ganda.</td><td>Ketersediaan dihitung saat halaman dibuka</td></tr>
+  <tr><td class="p">Google Form dan spreadsheet</td><td>Cepat dibuat, tetapi tidak mencegah bentrok, tidak punya papan waktu nyata, dan tidak menyimpan riwayat keputusan.</td><td>Aplikasi dengan basis data relasional</td></tr>
+  <tr><td class="p">Kalender bersama (Google Calendar) per ruang</td><td>Bentrok hanya terdeteksi setelah kejadian, tidak ada peran pemutus, dan jadwal kuliah harus dimasukkan manual.</td><td>Papan internal dengan aturan bentrok</td></tr>
+  <tr><td class="p">Pencegahan bentrok di controller (<code>if</code> cek bentrok)</td><td>Dua permintaan yang datang bersamaan bisa sama-sama lolos pemeriksaan lalu sama-sama tersimpan. Diuji sebagai T4.</td><td>Constraint <code>EXCLUDE USING gist</code> di PostgreSQL</td></tr>
+  <tr><td class="p">Kerangka kerja lain (Django, Rails)</td><td>Tidak salah, hanya tidak sesuai konteks mata kuliah dan kemampuan tim.</td><td>Laravel 13</td></tr>
+</table>
+
+<h2><span class="no">04</span>Arsitektur</h2>
+<p>Aplikasi berlapis: peramban, lapisan HTTP Laravel, lapisan domain berisi aturan, model Eloquent, dan PostgreSQL. Aturan bisnis tidak ditulis di controller agar dapat diuji tanpa HTTP, dan penjagaan terakhir tetap berada di basis data.</p>
+<figure>
+  <img src="arsitektur.svg" alt="Diagram arsitektur: peramban, lapisan HTTP Laravel, layanan domain, model, PostgreSQL, dan jalur impor CSV.">
+  <figcaption>Gambar 1. Arsitektur aplikasi. Panah menunjukkan arah permintaan dan akses data.</figcaption>
+</figure>
+<figure>
+  <img src="erd.svg" alt="ERD enam tabel: users, rooms, bookings, booking_logs, course_schedules, room_blackouts.">
+  <figcaption>Gambar 2. ERD enam entitas. Kunci anti-bentrok ditulis di bawah diagram.</figcaption>
+</figure>
+<p>Pembagian tanggung jawab: <code>AvailabilityService</code> menghitung slot, rentang kosong, dan bentrok; <code>BookingService</code> memegang aturan pengajuan, persetujuan, penolakan, dan pembatalan; <code>ScheduleImportService</code> membaca CSV dan melaporkan baris yang gagal. Controller hanya memvalidasi masukan HTTP, memanggil layanan, dan memilih tampilan.</p>
+
+<h2><span class="no">05</span>Implementasi</h2>
+<table>
+  <tr><th>Bagian</th><th class="t">Berkas</th><th class="t">Baris</th></tr>
+  <tr><td class="p">Aplikasi (controller, model, service, provider)</td><td class="t">16</td><td class="t">1.207</td></tr>
+  <tr><td class="p">Migrasi (6 tabel, 2 constraint, penambahan peran)</td><td class="t">9</td><td class="t">351</td></tr>
+  <tr><td class="p">Seeder (ruang, jadwal, penutupan, pengguna)</td><td class="t">5</td><td class="t">180</td></tr>
+  <tr><td class="p">Rute</td><td class="t">2</td><td class="t">40</td></tr>
+  <tr><td class="p">Tampilan Blade</td><td class="t">7</td><td class="t">1.238</td></tr>
+  <tr><td class="p">Uji otomatis</td><td class="t">7</td><td class="t">587</td></tr>
+</table>
+<p>Inti penjagaan bentrok ada di migrasi, bukan di kode aplikasi:</p>
+<pre>CREATE EXTENSION IF NOT EXISTS btree_gist;
+
+ALTER TABLE bookings
+ADD CONSTRAINT bookings_no_overlap
+EXCLUDE USING gist (
+    room_id WITH =,
+    tsrange((date + start_time), (date + end_time)) WITH &amp;&amp;
+) WHERE (status = 'disetujui');</pre>
+<p>Constraint hanya berlaku untuk baris berstatus disetujui, sehingga pengajuan yang masih menunggu tidak saling mengunci di level basis data. Pencegahan pengajuan ganda pada tahap menunggu dilakukan di lapisan domain, dan keduanya diuji terpisah.</p>
+<p>Empat belas rute mencakup papan publik, ketersediaan JSON untuk pratinjau, masuk dan keluar, pengajuan, pembatalan, kelola, setujui, tolak, serta impor jadwal. Otorisasi memakai gate peran, bukan pemeriksaan di dalam tampilan.</p>
+
+<h2><span class="no">06</span>Inovasi</h2>
+<ol>
+  <li><b>Ketersediaan sebagai fungsi, bukan data.</b> Papan tidak mungkin basi karena tidak ada angka ketersediaan yang disimpan. Satu perubahan jadwal langsung terlihat di semua tampilan.</li>
+  <li><b>Bentrok dijaga basis data, bukan hanya aplikasi.</b> Uji T4 memakai dua koneksi PDO terpisah dan menerima SQLSTATE 23P01 dari PostgreSQL, bukan pesan buatan aplikasi.</li>
+  <li><b>Papan publik yang menjaga privasi.</b> Pengunjung melihat status dan jenis kegiatan, bukan nama pemohon. Endpoint JSON untuk pratinjau juga tidak mengirim nama.</li>
+  <li><b>Impor yang tahan baris rusak.</b> Dari 50 baris dengan 3 kesalahan, 47 masuk dan 3 dilaporkan dengan nomor barisnya, sehingga admin tidak perlu mengulang seluruh berkas.</li>
+  <li><b>Pratinjau bentrok di sisi pengguna.</b> Formulir menandai rentang yang dipilih dan menonaktifkan tombol kirim bila bertabrakan, sementara server tetap memeriksa ulang sebagai lapisan kedua.</li>
+</ol>
+
+<h2><span class="no">07</span>Hasil uji</h2>
+<p>Perintah <code>php artisan test</code> pada basis data uji PostgreSQL 18.7: <span class="ok">16 tes lulus, 0 gagal, 79 asersi, 1,4 detik</span>.</p>
+<table>
+  <tr><th style="width:12%">Kode</th><th>Skenario</th><th style="width:38%">Hasil terukur</th></tr>
+  <tr><td class="p">T1</td><td>Papan tanpa login</td><td>200, 15 ruang x 32 slot, nama peminjam tidak muncul di HTML</td></tr>
+  <tr><td class="p">T2</td><td>Pengajuan slot kosong</td><td>Tersimpan berstatus menunggu, log pengajuan tercatat</td></tr>
+  <tr><td class="p">T3</td><td>Bentrok jadwal kuliah</td><td>Ditolak, pesan menyebut rentang yang bentrok (08:00-10:00)</td></tr>
+  <tr><td class="p">T4</td><td>Dua pengajuan bersamaan</td><td>Koneksi kedua ditolak PostgreSQL, SQLSTATE 23P01, nama constraint disebut</td></tr>
+  <tr><td class="p">T5</td><td>Durasi 6 jam, lewat 22.00, H-0</td><td>Tiga kasus ditolak pada kolom yang tepat, nol baris tersimpan</td></tr>
+  <tr><td class="p">T6</td><td>Batal milik orang lain</td><td>403, status tidak berubah</td></tr>
+  <tr><td class="p">T7</td><td>Persetujuan pengelola</td><td>Status disetujui, decided_by dan decided_at terisi, papan berubah</td></tr>
+  <tr><td class="p">T8</td><td>Impor 50 baris, 3 rusak</td><td>47 masuk, 3 gagal dilaporkan pada baris 8, 24, 42</td></tr>
+</table>
+<p class="note">Rincian per asersi dan tangkapan layar ada di <code>docs/TEST-RESULTS.md</code> dan <code>docs/Laporan_Antarmuka.pdf</code>.</p>
+
+<h2><span class="no">08</span>Efektivitas</h2>
+<p>Protokol yang dirancang: lima tugas (menemukan ruang kosong untuk tiga jadwal berbeda, mengajukan satu peminjaman, membatalkan satu), dijalankan tanpa bantuan, diukur waktu dan jumlah langkah. Pembandingnya cara lama: bertanya ke pengelola.</p>
+<p>Yang sudah dijalankan adalah <b>uji internal oleh satu pelaksana</b>, bukan dua responden luar. Angkanya tetap dicatat karena mengukur jalur mekanis antarmuka:</p>
+<table>
+  <tr><th>Tugas</th><th class="t">Langkah</th><th class="t">Waktu</th><th>Hasil</th></tr>
+  <tr><td class="p">Temukan ruang kosong, Rabu 23 Desember</td><td class="t">2</td><td class="t">1,0 s</td><td>RK1.1 terbaca kosong</td></tr>
+  <tr><td class="p">Temukan ruang kosong, Kamis 24 Desember</td><td class="t">2</td><td class="t">1,0 s</td><td>RK1.1 terbaca kosong</td></tr>
+  <tr><td class="p">Temukan ruang kosong, Jumat 25 Desember</td><td class="t">2</td><td class="t">0,7 s</td><td>15 ruang tampil</td></tr>
+  <tr><td class="p">Ajukan peminjaman dari slot</td><td class="t">5</td><td class="t">5,9 s</td><td>Tersimpan, status menunggu</td></tr>
+  <tr><td class="p">Batalkan pengajuan</td><td class="t">2</td><td class="t">2,2 s</td><td>Status menjadi dibatalkan</td></tr>
+</table>
+<p class="note">Total 13 langkah dan 10,8 detik untuk lima tugas. Batas kejujuran: pelaksana adalah pembuat aplikasi, jadi angka ini menunjukkan bahwa jalurnya pendek, bukan bahwa pengguna baru akan secepat itu. Uji dengan dua responden luar belum dijalankan dan tidak diklaim.</p>
+
+<h2><span class="no">09</span>Revisi</h2>
+<table>
+  <tr><th style="width:30%">Awal</th><th>Menjadi</th><th style="width:26%">Alasan</th></tr>
+  <tr><td class="p">Papan sebagai tabel 32 kolom</td><td>Matriks berblok, dan daftar rentang di ponsel</td><td>Kolom 30 menit selebar belasan piksel tidak terbaca di ponsel</td></tr>
+  <tr><td class="p">Status hanya dibedakan warna</td><td>Huruf K, P, M, T dan label blok</td><td>Agar tetap terbaca tanpa membedakan warna dan saat dicetak</td></tr>
+  <tr><td class="p">Jam diketik bebas</td><td>Daftar slot 30 menit</td><td>Menghapus kesalahan format dan kelipatan slot</td></tr>
+  <tr><td class="p">Tanggal memakai isian bawaan peramban</td><td>Daftar tanggal berbahasa Indonesia</td><td>Format tanggal Amerika membingungkan pengguna</td></tr>
+  <tr><td class="p">Login hanya diuji di localhost</td><td>Diperbaiki dengan trustProxies</td><td>Di balik tunnel HTTPS formulir dikirim lewat http dan ditolak peramban</td></tr>
+  <tr><td class="p">Enam ruang contoh A101 dan LAB1</td><td>15 ruang tiga lantai RK1.1 sampai RK3.5</td><td>Menyesuaikan gedung sebenarnya</td></tr>
+  <tr><td class="p">Teks pengantar panjang di setiap halaman</td><td>Satu baris keterangan per halaman</td><td>Pengguna butuh data, bukan penjelasan</td></tr>
+</table>
+
+<h2><span class="no">10</span>Referensi</h2>
+<ol>
+  <li>Laravel. <i>Eloquent ORM</i> dan <i>Database Migrations</i>. https://laravel.com/docs/eloquent, https://laravel.com/docs/migrations (diakses 20 Desember 2026).</li>
+  <li>PostgreSQL Global Development Group. <i>Exclusion Constraints</i> dan <i>Range Types</i>. https://www.postgresql.org/docs/current/ddl-constraints.html, https://www.postgresql.org/docs/current/rangetypes.html (diakses 20 Desember 2026).</li>
+  <li>W3C. <i>Web Content Accessibility Guidelines 2.2</i>, butir 2.5.8 Target Size (Minimum) dan 2.4.11 Focus Not Obscured. https://www.w3.org/TR/WCAG22/ (diakses 20 Desember 2026).</li>
+  <li>ISO. <i>ISO 9241-11:2018 Ergonomics of human-system interaction, usability definitions</i>. Jenewa: International Organization for Standardization.</li>
+  <li>Gamma, E., Helm, R., Johnson, R., Vlissides, J. <i>Design Patterns</i>. Addison-Wesley, 1994 (dasar pemisahan layanan dan tampilan).</li>
+  <li>Fowler, M. <i>Patterns of Enterprise Application Architecture</i>. Addison-Wesley, 2002 (lapisan domain dan gerbang basis data).</li>
+</ol>
+
+</body>
+</html>
