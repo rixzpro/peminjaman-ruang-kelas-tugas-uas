@@ -1,12 +1,18 @@
 # Peminjaman Ruang Kelas dengan Papan Ketersediaan
 
-Project Akhir, Pemrograman Berbasis Kerangka Kerja. Laravel 13 + PostgreSQL 18.
+Project Akhir, Pemrograman Berbasis Kerangka Kerja (TUGAS UAS), Kelompok 15. Laravel 13 + PostgreSQL 18.
+
+Repositori: https://github.com/rixzpro/peminjaman-ruang-kelas-tugas-uas
 
 Inti sistem: **ketersediaan ruang bukan kolom yang disimpan, tapi hasil hitung**.
 Jam operasional 08.00-18.00 (20 slot 30 menit) dikurangi jadwal kuliah, peminjaman
 yang disetujui, dan penutupan ruang. Papan bisa dibuka siapa pun tanpa akun, dan
 bentrok dicegah di level basis data lewat constraint rentang waktu PostgreSQL,
 bukan hanya pemeriksaan di controller.
+
+Berkas pendukung ada di `docs/`: proposal satu halaman, laporan kelompok, logbook,
+refleksi individu, laporan antarmuka, laporan QA, hasil uji, diagram ERD dan
+arsitektur, serta presentasi seminar proposal (`.pptx` dan `.pdf`).
 
 ## Menjalankan
 
